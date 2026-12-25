@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>UltraGen</AssemblyName>
+    <RootNamespace>UltraGen</RootNamespace>
+    <Version>1.0.5</Version>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <EnableNETAnalyzers>false</EnableNETAnalyzers>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <DebugType>embedded</DebugType>
+    <RestoreAdditionalProjectSources>https://nuget.bepinex.dev/v3/index.json</RestoreAdditionalProjectSources>
+    <GameDir>/home/alobab/.local/share/Steam/steamapps/common/PEAK/</GameDir>
+    <ManagedDir>$(GameDir)PEAK_Data/Managed/</ManagedDir>
+    <BepInExCoreDir>$(GameDir)BepInEx/core/</BepInExCoreDir>
+    <NoWarn>$(NoWarn);CS0618;CS0414;CS0169;CS0649</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BepInEx.Core" Version="5.4.21" />
+    <PackageReference Include="HarmonyX" Version="2.9.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Remove="Probe/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Assets/*.png" LogicalName="UltraGen.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="Assets/*.wav" LogicalName="UltraGen.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="song-*.mp3" Exclude="song-4.mp3" LogicalName="UltraGen.Assets.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="lang/*.json" LogicalName="UltraGen.lang.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="Exists('$(ManagedDir)')">
+    <LocalReferences Include="$(ManagedDir)*.dll"
+      Exclude="$(ManagedDir)Mono*.dll;$(ManagedDir)netstandard.dll;$(ManagedDir)System*.dll;$(ManagedDir)mscorlib.dll" />
+    <Reference Include="@(LocalReferences)" Private="false" />
+  </ItemGroup>
+
+</Project>

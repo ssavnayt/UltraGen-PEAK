@@ -60,7 +60,7 @@ Third-party sound effects are licensed separately from the mod's source code:
 - **Vehicle crash / screech / horn** (`sfx_car_crash.wav`, `sfx_car_screech.wav`, `sfx_car_horn.wav`) — [vinish.dev](https://vinish.dev/free-sound-effects/vehicle-extras) (CC BY 4.0)
 - **Lava loop** (`sfx_lava_loop.wav`) — *Lava loop.wav* by Audionautics — [Freesound](https://freesound.org/s/133901/) (CC BY 3.0)
 - **Pickaxe hit** (`sfx_pickaxe_hit.wav`) — by bigal13 — [Freesound](https://freesound.org/s/654499/) (CC BY 4.0)
-- **Door creak / lock** (`sfx_door_creak.wav`) — [Freesound #455753](https://freesound.org/s/455753/) *(проверь автора и лицензию)*
+- **Door creak / lock** (`sfx_door_creak.wav`) — [Freesound #455753](https://freesound.org/s/455753/)
 - **Blizzard loop** (`sfx_blizzard_loop.wav`) — *blizzard looped.aif* by m0ments — [Freesound](https://freesound.org/s/679941/) (CC0 1.0)
 - **Electric switch** (`sfx_switch_on.wav`, 4th click extracted) — [BigSoundBank s0026](https://bigsoundbank.com/electric-switch-s0026.html) (CC0 1.0)
 - **Fluorescent buzz** (`sfx_fluorescent_buzz.wav`) — by Rvgerxini — [Freesound](https://freesound.org/people/Rvgerxini/sounds/474312/) (CC0 1.0)

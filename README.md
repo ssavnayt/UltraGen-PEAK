@@ -1,4 +1,4 @@
-#### UltraGen - is a custom worldgen mod, with anticheat, custom modes, biomes, REPO-like PvP arena after dying, custom songs radio, etc.
+### UltraGen - is a custom worldgen mod, with anticheat, custom modes, biomes, REPO-like PvP arena after dying, custom songs radio, etc.
 
 Now, UltraGen has 11 custom, randomized maps, including:
 

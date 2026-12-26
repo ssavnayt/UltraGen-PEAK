@@ -1,6 +1,6 @@
 ### UltraGen - is a custom worldgen mod, with anticheat, custom modes, biomes, REPO-like PvP arena after dying, custom songs radio, etc.
 
-Now, UltraGen has 11 custom, randomized maps, including:
+Now, UltraGen has 11 custom, randomized maps, including (F4 to open the menu):
 
 1) Roblox parkour - Roblox-styled parkour map with some custom mechanics, killbricks, and labyrinth.
 2) The Long Road - copy of Crossy Road with some additions, such as 1% crash on road, and custom sounds
@@ -31,7 +31,7 @@ Localizations available: Russian (ru.json), English (en.json), and Spanish (es.j
 
 #### Mechanics:
 1) 2 types of radio: portable radio (chance 0.3% on spawn from any modded case), and stationary radio (in Lobby, Gingerbread house, and find the button (one of the songs is guaranteed to spawn on find the button))
-2) Radio music import from folder "UG-Assets" in plugins folder, and built-in 5 songs collection
+2) Radio music import (FROM ZIP ONLY) from folder "UG-Assets" in plugins folder, and built-in 5 songs collection
 3) Anticheat - checks for not legit cheating moments, such as noclip, flight, and etc. May be deleted and made as a another plugin soon
 4) Host checks for unavailable songs and kicks if a songs is not on some clients
 5) Multiplayer sync (still being tested and fixed)

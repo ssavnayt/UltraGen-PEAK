@@ -39,7 +39,4 @@ Localizations available: Russian (ru.json), English (en.json), and Spanish (es.j
 ####Licenses:
 
 
-.
-
 ###License: MIT
-###All rights reserved

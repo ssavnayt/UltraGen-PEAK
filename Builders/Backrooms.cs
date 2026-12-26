@@ -412,6 +412,7 @@ namespace UltraGen
             Material bg, Color textColor, string topText, float topChar, float topY,
             string bottomText, float bottomChar, float bottomY)
         {
+            if (Kit.HideAllWorldText) return;
             Quaternion rot = Quaternion.Euler(0f, yaw, 0f);
             Kit.Box(arena, name + "_bg", pos, new Vector3(width, height, depth), bg, rot, false);
             Vector3 fwd = rot * Vector3.forward;

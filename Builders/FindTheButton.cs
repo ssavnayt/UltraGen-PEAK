@@ -253,6 +253,7 @@ namespace UltraGen
 
         private static void HintBoard(Transform root, string name, Vector3 pos, float yaw, float width, float height, Material bg, string text, Color color, float charSize)
         {
+            if (Kit.HideAllWorldText) return;
             Quaternion rot = Quaternion.Euler(0f, yaw, 0f);
             Kit.Box(root, name + "_bg", pos, new Vector3(width, height, 0.16f), bg, rot, false);
             Vector3 fwd = rot * Vector3.forward;

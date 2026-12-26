@@ -445,12 +445,8 @@ namespace UltraGen
                     _lastTitle = ctl.HudTitle;
                     _titleText.text = _lastTitle ?? "";
                 }
-                if (ctl.HudHint != _lastHint)
-                {
-                    _lastHint = ctl.HudHint;
-                    _hintText.text = _lastHint ?? "";
-                    _hintText.gameObject.SetActive(!string.IsNullOrEmpty(_lastHint));
-                }
+                if (_hintText != null && _hintText.gameObject.activeSelf)
+                    _hintText.gameObject.SetActive(false);
             }
             else if (_titleGroup.alpha > 0f)
             {

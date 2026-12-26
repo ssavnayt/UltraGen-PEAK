@@ -193,7 +193,7 @@ namespace UltraGen
             st.Playing = !st.Playing;
             if (st.Playing && mgr.Clips.Count > 0)
             {
-                st.Track = UnityEngine.Random.Range(0, mgr.Clips.Count);
+                st.Track = UltraRadio.PickTrackIndexForStart(mgr.Clips.Count, true);
                 st.PlaybackTime = 0f;
             }
             st.LastUpdateTime = Time.unscaledTime;
@@ -890,7 +890,9 @@ namespace UltraGen
 
             for (int i = 0; i < found.Count; i++)
             {
-                string url = "file://" + found[i].path.Replace('\\', '/');
+                string url;
+                try { url = new Uri(found[i].path).AbsoluteUri; }
+                catch { url = "file://" + found[i].path.Replace('\\', '/').Replace(" ", "%20"); }
                 UnityWebRequest req = null;
                 try
                 {

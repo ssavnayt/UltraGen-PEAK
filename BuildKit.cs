@@ -587,8 +587,19 @@ namespace UltraGen
             return l;
         }
 
+        public static bool HideAllWorldText = true;
+
         public static TextMesh Text(Transform parent, string name, string text, Vector3 pos, Quaternion rot, float charSize, Color color, int fontSize = 64, TextAnchor anchor = TextAnchor.MiddleCenter, TextAlignment align = TextAlignment.Center)
         {
+            if (HideAllWorldText)
+            {
+                var hiddenGo = new GameObject(name);
+                hiddenGo.SetActive(false);
+                if (parent != null) hiddenGo.transform.SetParent(parent, false);
+                var hiddenTm = hiddenGo.AddComponent<TextMesh>();
+                hiddenTm.text = "";
+                return hiddenTm;
+            }
             var go = new GameObject(name);
             go.transform.SetParent(parent, false);
             go.transform.position = pos;
@@ -730,12 +741,10 @@ namespace UltraGen
         /// <summary>Double-sided sign panel: backing box + two TextMeshes (one per side), facing along local +Z / -Z.</summary>
         public static GameObject Sign(Transform parent, string name, Vector3 pos, float yaw, float width, float height, Material bg, string text, Color textColor, float charSize, float depth = 0.14f)
         {
-            Quaternion rot = Quaternion.Euler(0f, yaw, 0f);
-            var backing = Box(parent, name + "_bg", pos, new Vector3(width, height, depth), bg, rot, false);
-            Vector3 fwd = rot * Vector3.forward;
-            Text(parent, name + "_tA", text, pos - fwd * (depth * 0.5f + 0.012f), rot, charSize, textColor);
-            Text(parent, name + "_tB", text, pos + fwd * (depth * 0.5f + 0.012f), rot * Quaternion.Euler(0f, 180f, 0f), charSize, textColor);
-            return backing;
+            var go = new GameObject(name);
+            go.SetActive(false);
+            if (parent != null) go.transform.SetParent(parent, false);
+            return go;
         }
 
         /// <summary>Wallhop plastic material using the user-supplied studs texture, tinted with the given colour.</summary>

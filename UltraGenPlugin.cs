@@ -23,7 +23,7 @@ namespace UltraGen
     {
         public const string PluginGuid = "com.ultragen.peak";
         public const string PluginName = "UltraGen";
-        public const string PluginVersion = "1.0.5";
+        public const string PluginVersion = "1.0.6";
 
         public static ManualLogSource Log;
         private static Plugin _instance;

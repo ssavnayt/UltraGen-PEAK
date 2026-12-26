@@ -6,7 +6,7 @@
     <Nullable>disable</Nullable>
     <AssemblyName>UltraGen</AssemblyName>
     <RootNamespace>UltraGen</RootNamespace>
-    <Version>1.0.5</Version>
+    <Version>1.0.6</Version>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <EnableNETAnalyzers>false</EnableNETAnalyzers>
     <GenerateDependencyFile>false</GenerateDependencyFile>

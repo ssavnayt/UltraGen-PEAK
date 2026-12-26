@@ -56,15 +56,37 @@ namespace UltraGen
                 string n = Path.GetFileNameWithoutExtension(fileName);
                 if (n.StartsWith("ultragen-", StringComparison.OrdinalIgnoreCase)) n = n.Substring(9);
                 if (n.StartsWith("song-", StringComparison.OrdinalIgnoreCase)) n = n.Substring(5);
+                int dash = n.IndexOf('-');
+                string numPart = dash >= 0 ? n.Substring(0, dash) : n;
                 int v;
-                return int.TryParse(n, out v) ? v : int.MaxValue;
+                return int.TryParse(numPart, out v) ? v : int.MaxValue;
             }
             catch { return int.MaxValue; }
         }
 
+        private static string ParseSongTitle(string fileName)
+        {
+            try
+            {
+                string n = Path.GetFileNameWithoutExtension(fileName);
+                if (n.StartsWith("ultragen-", StringComparison.OrdinalIgnoreCase)) n = n.Substring(9);
+                if (n.StartsWith("song-", StringComparison.OrdinalIgnoreCase)) n = n.Substring(5);
+                int dash = n.IndexOf('-');
+                if (dash >= 0 && dash + 1 < n.Length)
+                    return n.Substring(dash + 1).Trim();
+                return null;
+            }
+            catch { return null; }
+        }
+
         private static string FormatDisplayName(string fileName, int num)
         {
-            if (num != int.MaxValue) return Loc.F("radio.track_num", num);
+            if (num != int.MaxValue)
+            {
+                string baseLabel = Loc.F("radio.track_num", num);
+                string title = ParseSongTitle(fileName);
+                return !string.IsNullOrEmpty(title) ? (baseLabel + " — " + title) : baseLabel;
+            }
             string n = Path.GetFileNameWithoutExtension(fileName);
             if (n.StartsWith("ultragen-", StringComparison.OrdinalIgnoreCase)) n = n.Substring(9);
             return string.IsNullOrEmpty(n) ? Path.GetFileNameWithoutExtension(fileName) : n;
@@ -231,6 +253,58 @@ namespace UltraGen
 
         /// <summary>Number of mp3 tracks discovered across UltraGen.dll and addon DLLs (ultragen-*.mp3).</summary>
         public static int EmbeddedTrackCount => EmbeddedTracks.Length;
+
+        private static int _ftbLastStageIndex = -999;
+        private static int _ftbSong1PlaysLeft = 2;
+
+        private static bool IsFindTheButtonActive()
+        {
+            try
+            {
+                var ctl = UltraRunController.Instance;
+                if (ctl == null || !ctl.Active || ctl.Plan == null) return false;
+                int idx = ctl.StageIndex;
+                if (idx != _ftbLastStageIndex)
+                {
+                    _ftbLastStageIndex = idx;
+                    _ftbSong1PlaysLeft = 2;
+                }
+                if (idx >= 0 && idx < ctl.Plan.Count)
+                {
+                    var e = ctl.Plan.Stages[idx];
+                    return !e.Vanilla && e.Stage == ModStage.FindTheButton;
+                }
+            }
+            catch { }
+            return false;
+        }
+
+        private static int FindSong1Index()
+        {
+            var arr = EmbeddedTracks;
+            for (int i = 0; i < arr.Length; i++)
+            {
+                if (arr[i] != null && arr[i].Number == 1)
+                    return i;
+            }
+            return 0;
+        }
+
+        /// <summary>
+        /// Picks a track index for any radio start/restart.
+        /// On FindTheButton, the first 2 plays from any radio always pick song-1.mp3 (100%).
+        /// </summary>
+        public static int PickTrackIndexForStart(int clipCount, bool randomFallback = true)
+        {
+            if (clipCount <= 0) return 0;
+            if (IsFindTheButtonActive() && _ftbSong1PlaysLeft > 0)
+            {
+                _ftbSong1PlaysLeft--;
+                int idx = FindSong1Index();
+                return Mathf.Clamp(idx, 0, clipCount - 1);
+            }
+            return randomFallback ? UnityEngine.Random.Range(0, clipCount) : 0;
+        }
 
         /// <summary>Deterministic sorted list key of discovered track filenames for host/client verification.</summary>
         public static string EmbeddedTrackListKey
@@ -554,7 +628,7 @@ namespace UltraGen
 
             int pendingRemote = _remoteTrack;
             _remoteTrack = -1;
-            int want = pendingRemote >= 0 ? pendingRemote : _startTrack;
+            int want = pendingRemote >= 0 ? pendingRemote : (IsFindTheButtonActive() ? PickTrackIndexForStart(_clips.Count, true) : _startTrack);
             want = FallbackTrack(want);
             currentTrack = Mathf.Clamp(want, 0, _clips.Count - 1);
             ApplyGlow();
@@ -653,6 +727,8 @@ namespace UltraGen
         {
             if (!CanControl()) return;
             playing = !playing;
+            if (playing && _clips.Count > 0 && IsFindTheButtonActive())
+                currentTrack = PickTrackIndexForStart(_clips.Count, true);
             ApplyGlow();
             ApplyPlayback();
             var ctl = UltraRunController.Instance;

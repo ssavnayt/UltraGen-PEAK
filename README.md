@@ -15,7 +15,7 @@ Now, UltraGen has 11 custom, randomized maps, including (F4 to open the menu):
 
 ### Menu options:
 #### Modes:
-1) Off - Default, vanilla game, like yhe mod is not here
+1) Off - Default, vanilla game, like the mod is not here
 2) All in one - all 10 modded locations in a row
 3) Modded only - 5 random stages: 3 from Group A (slots 1-3) and 2 from Group B (slots 4-5) (not updated, may be changed soon)
 4) Mix - 5 slots for vanilla and modded biomes mixed (slot 5 is always modded)
@@ -23,7 +23,7 @@ Now, UltraGen has 11 custom, randomized maps, including (F4 to open the menu):
 6) Single stage - for practice or debugging, pick one of stages from modded biomes
 
 #### Settings and buttons:
-1) The last standing - Creates PvP arena after everyone dying
+1) The last standing - Creates PvP arena after everyone dies
 2) Copy LookAt coordinates (for debugging some issues)
 3) Instant start - Launches biome instantly without going to the boarding pass
 
@@ -33,10 +33,8 @@ Localizations available: Russian (ru.json), English (en.json), and Spanish (es.j
 1) 2 types of radio: portable radio (chance 0.3% on spawn from any modded case), and stationary radio (in Lobby, Gingerbread house, and find the button (one of the songs is guaranteed to spawn on find the button))
 2) Radio music import (FROM ZIP ONLY) from folder "UG-Assets" in plugins folder, and built-in 5 songs collection
 3) Anticheat - checks for not legit cheating moments, such as noclip, flight, and etc. May be deleted and made as a another plugin soon
-4) Host checks for unavailable songs and kicks if a songs is not on some clients
+4) Host checks for unavailable songs and kicks if a songs is missingg on the client
 5) Multiplayer sync (still being tested and fixed)
 
-####Licenses:
 
-
-###License: MIT
+### License: MIT

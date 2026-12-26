@@ -1,69 +1,45 @@
-# UltraGen
+#### UltraGen - is a custom worldgen mod, with anticheat, custom modes, biomes, REPO-like PvP arena after dying, custom songs radio, etc.
 
-**Procedural Generation Mod for PEAK**
+Now, UltraGen has 11 custom, randomized maps, including:
 
-UltraGen adds custom, seed-driven stages and run modes to PEAK. The plugin includes an in-game configuration panel and multiplayer plan synchronization.
+1) Roblox parkour - Roblox-styled parkour map with some custom mechanics, killbricks, and labyrinth.
+2) The Long Road - copy of Crossy Road with some additions, such as 1% crash on road, and custom sounds
+3) Backrooms - procedurally-generated rooms similar to Level 0, with monster, loot boxes, and big generating map
+4) Minefield - Big landscape with 4 types of mines with different types of damage, boxes with loot, and 10 checkpoints
+5) The floor is lava - custom biome with lava, generating boxes with stuff, very hot lava, including 7 checkpoints, and "sneaky" lava experience
+6) Tower of hell - is a 32-floor, Roblox-like Tower with increasing difficulty by stage, and mechanics, like in Roblox parkour
+7) Find the button - is a big room, with 150 buttons per player (for example, 3 players = 450 buttons), with some very big boxes with loot, with buttons everywhere (even on the walls)
+8) Minecraft parkour - is a Minecraft-styled parkour, with simple graphics, and custom loot from ores on the islands in the water.
+9) Gingerbread house - big house with blizzard, and angry stranger in a house, inviting you, and you help him. By that, he traps you in the house, and you run in a blizzard to the north. Each 0.5s in the blizzard, not behind the snowdrift give you 1.25 petrification.
+10) Red light green light - is a squid game-styled biome, 870m long, with boxes, and bananas to prank your friends. In development, features may be added soon
 
-## Features
+### Menu options:
+#### Modes:
+1) Off - Default, vanilla game, like yhe mod is not here
+2) All in one - all 10 modded locations in a row
+3) Modded only - 5 random stages: 3 from Group A (slots 1-3) and 2 from Group B (slots 4-5) (not updated, may be changed soon)
+4) Mix - 5 slots for vanilla and modded biomes mixed (slot 5 is always modded)
+5) Combo - all vanilla + 10 modded stages (start = shore, finish = peak)
+6) Single stage - for practice or debugging, pick one of stages from modded biomes
 
-- Custom procedural stages:
-  - Roblox Parkour
-  - Long Road
-  - Backrooms
-  - Minefield
-  - Lava Floor
-  - Tower of Hell
-  - Find the Button
-  - Minecraft Parkour
-- Run modes:
-  - **Off** — use the normal game flow.
-  - **AllInOne** — play the full custom stage sequence.
-  - **OnlyModded** — build a run from custom stages.
-  - **Mix** — mix custom and vanilla stages.
-  - **Single** — select one custom stage.
-- Seed-based stage planning.
-- Multiplayer run-plan and stage-event synchronization.
-- In-game settings panel: press **F4** to open or close it.
+#### Settings and buttons:
+1) The last standing - Creates PvP arena after everyone dying
+2) Copy LookAt coordinates (for debugging some issues)
+3) Instant start - Launches biome instantly without going to the boarding pass
 
-## Installation
+Localizations available: Russian (ru.json), English (en.json), and Spanish (es.json)
 
-Install with a PEAK-compatible Thunderstore mod manager, or install manually:
+#### Mechanics:
+1) 2 types of radio: portable radio (chance 0.3% on spawn from any modded case), and stationary radio (in Lobby, Gingerbread house, and find the button (one of the songs is guaranteed to spawn on find the button))
+2) Radio music import from folder "UG-Assets" in plugins folder, and built-in 5 songs collection
+3) Anticheat - checks for not legit cheating moments, such as noclip, flight, and etc. May be deleted and made as a another plugin soon
+4) Host checks for unavailable songs and kicks if a songs is not on some clients
+5) Multiplayer sync (still being tested and fixed)
 
-1. Install the PEAK BepInEx pack.
-2. Extract this package into your PEAK game directory.
-3. Make sure `UltraGen.dll` is located in `BepInEx/plugins/`.
+####Licenses:
 
-The package declares `BepInEx-BepInExPack_PEAK` as a dependency so a compatible mod manager can install it automatically.
 
-## Multiplayer
+.
 
-For the intended synchronized experience, **all players in a lobby should install the same UltraGen version**. Players without the mod may not receive the custom stage content or synchronized events correctly.
-
-## Configuration
-
-Launch PEAK and press **F4** to open the UltraGen panel. Choose a run mode and, when using **Single**, select the custom stage.
-
-The plugin also stores its BepInEx configuration in the normal `BepInEx/config` directory.
-
-## Compatibility and support
-
-- Game: PEAK
-- Loader: BepInEx 5 (PEAK pack)
-- Package version: 1.0.0 (nightly)
-
-This release is packaged from the supplied UltraGen project build. It has not been live-tested in-game as part of package creation. Please report the game version, mod-manager profile, BepInEx log, and reproduction steps when reporting a problem.
-
-## Credits & Sound Effects
-
-Third-party sound effects are licensed separately from the mod's source code:
-
-- **Vehicle crash / screech / horn** (`sfx_car_crash.wav`, `sfx_car_screech.wav`, `sfx_car_horn.wav`) — [vinish.dev](https://vinish.dev/free-sound-effects/vehicle-extras) (CC BY 4.0)
-- **Lava loop** (`sfx_lava_loop.wav`) — *Lava loop.wav* by Audionautics — [Freesound](https://freesound.org/s/133901/) (CC BY 3.0)
-- **Pickaxe hit** (`sfx_pickaxe_hit.wav`) — by bigal13 — [Freesound](https://freesound.org/s/654499/) (CC BY 4.0)
-- **Door creak / lock** (`sfx_door_creak.wav`) — [Freesound #455753](https://freesound.org/s/455753/)
-- **Blizzard loop** (`sfx_blizzard_loop.wav`) — *blizzard looped.aif* by m0ments — [Freesound](https://freesound.org/s/679941/) (CC0 1.0)
-- **Electric switch** (`sfx_switch_on.wav`, 4th click extracted) — [BigSoundBank s0026](https://bigsoundbank.com/electric-switch-s0026.html) (CC0 1.0)
-- **Fluorescent buzz** (`sfx_fluorescent_buzz.wav`) — by Rvgerxini — [Freesound](https://freesound.org/people/Rvgerxini/sounds/474312/) (CC0 1.0)
-- **UI click** (`sfx_ui_click.wav`) — by Qvantor — [Freesound pack #46659](https://freesound.org/people/Qvantor/packs/46659/) (CC0 1.0)
-
-*Note: All embedded SFX were converted to mono 22050 Hz 16-bit PCM WAV; `sfx_switch_on.wav` was trimmed to the 4th click.*
+###License: MIT
+###All rights reserved

@@ -3,7 +3,7 @@
 Now, UltraGen has 11 custom, randomized maps, including (F4 to open the menu):
 
 1) Roblox parkour - Roblox-styled parkour map with some custom mechanics, killbricks, and labyrinth.
-2) The Long Road - copy of Crossy Road with some additions, such as 1% crash on road, and custom sounds
+2) The Long Road - copy of Crossy Road with some additions, such as 2% crash on road, and custom sounds
 3) Backrooms - procedurally-generated rooms similar to Level 0, with monster, loot boxes, and big generating map
 4) Minefield - Big landscape with 4 types of mines with different types of damage, boxes with loot, and 10 checkpoints
 5) The floor is lava - custom biome with lava, generating boxes with stuff, very hot lava, including 7 checkpoints, and "sneaky" lava experience

@@ -13,6 +13,12 @@ Now, UltraGen has 11 custom, randomized maps, including (F4 to open the menu):
 9) Gingerbread house - big house with blizzard, and angry stranger in a house, inviting you, and you help him. By that, he traps you in the house, and you run in a blizzard to the north. Each 0.5s in the blizzard, not behind the snowdrift give you 1.25 petrification.
 10) Red light green light - is a squid game-styled biome, 870m long, with boxes, and bananas to prank your friends. In development, features may be added soon
 
+### Groups category
+Now, the mod has 2 location groups:
+#### GroupA - For slots 1-3 in modded only or mixed (RobloxParkour, Backrooms, Minefield, Tower Of Hell, Find The Button, Red Light Green Light)
+#### GroupB - for slots 4-5 in modded only or mixed (LongRoad, Lava Floor, Minecraft Parkour, Gingerbread House)
+
+
 ### Menu options:
 #### Modes:
 1) Off - Default, vanilla game, like the mod is not here
